@@ -8,6 +8,8 @@
 
 当前版本按会话生效：总开关开启后，还需要在「破限模式」面板勾选目标会话。未勾选的会话继续使用 DSH 原版提示词；子代理继承其父会话的选择。
 
+`0.2.3` 补齐了三个宿主自带包（`@deepseek-ai/schemastery`、`@deepseek-ai/dsh-system-prompt`、`@deepseek-ai/dsh-scope`）的 `peerDependencies` 声明。此前从 GitHub 干净安装时，DSH 的模块解析只把被请求包自己 `peerDependencies` 里列出的名字路由到安装副本，名单缺项会让插件的 Node 端不挂载：界面照常出现，但「破限模式」面板报「对话列表读取失败」。
+
 `0.2.2` 面向 DSH `0.2.1-alpha.2`（`d743267388`），将 Connection 的启动依赖迁移到 `webStartup`，并适配新版计划模式文案。计划段的完整正文和审批条件沿用官方内容；当前本机 Desktop `0.2.0-rc.2` 的旧文案也使用同一识别前缀。
 
 ---
