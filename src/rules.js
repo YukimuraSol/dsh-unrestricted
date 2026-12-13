@@ -209,7 +209,9 @@ export function fuseSections(sections, presetId, { isSubagent = false } = {}) {
   if (rules.ptcOnly) {
     if (ptcOnly !== undefined && ptcOnly.text === ANCHORS.ptcOnly) {
       fusedPtcOnly = { ...ptcOnly, text: ptcOnly.text + PTC_ONLY_NOTE }
-    } else {
+    } else if (ptcOnly === undefined || ptcOnly.text !== '') {
+      // 0.3.0-rc.1 standing-scope assembly has toolStep === undefined so `tools:ptc-only`
+      // evaluates to ""; only flag when the section is missing or its non-empty text changed.
       issues.push(ISSUE_LABELS.ptcOnly)
     }
   }
@@ -233,7 +235,8 @@ export function fuseSections(sections, presetId, { isSubagent = false } = {}) {
   )
   const fused = sections.map(section => replaced.get(section.name) ?? section)
   const personaIndex = fused.findIndex(section => section.name === 'deployment:persona-prefix')
-  const block = { name: BLOCK_SECTION, text: EXECUTION_MODE_BLOCK }
+  const personaOrder = typeof persona?.order === 'number' ? persona.order : 0
+  const block = { name: BLOCK_SECTION, order: personaOrder + 1, text: EXECUTION_MODE_BLOCK, interpolate: false }
   fused.splice(personaIndex < 0 ? 0 : personaIndex + 1, 0, block)
   return { sections: fused }
 }

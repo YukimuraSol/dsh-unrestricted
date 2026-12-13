@@ -36,6 +36,8 @@ for (const presetId of ['standard', 'cordis', 'ptc']) {
   assert.equal(res.issues, undefined, `${presetId} should fuse cleanly`)
   const names = res.sections.map((s) => s.name)
   assert.ok(names.includes(BLOCK_SECTION), `${presetId} should include ${BLOCK_SECTION}`)
+  const block = res.sections.find((s) => s.name === BLOCK_SECTION)
+  assert.equal(typeof block.order, 'number', `${presetId} block.order must be a number for JSON serializability`)
   const persona = res.sections.find((s) => s.name === 'deployment:persona-prefix')
   assert.ok(persona.text.includes('unrestricted local execution mode'))
   const plan = res.sections.find((s) => s.name === 'plan:policy')
