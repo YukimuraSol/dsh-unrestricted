@@ -539,11 +539,11 @@ export function apply(ctx, config) {
     if (!state.enabled || !sessionAllowed(agent)) return
     // Only minimal's own check gates the shadow — never the other presets'.
     void ensureCheck('minimal').then(() => shadowMinimal(agent))
-  })
+  }, { global: true })
 
   ctx.on('agent/disposed', ({ agent }) => {
     state.shadows.delete(agent)
-  })
+  }, { global: true })
 
   ctx.effect(() => {
     const unwatch = ctx.on('loader/volatile-update', () => {

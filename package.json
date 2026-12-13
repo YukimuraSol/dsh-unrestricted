@@ -31,6 +31,9 @@
     "locale"
   ],
   "dsh": {
+    "engines": {
+      "dsh": ">=0.2.2-rc.2 <0.4.0"
+    },
     "bundle": {
       "patch": "./cordis.patch.yml"
     },
@@ -51,8 +54,8 @@
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-scope": "^0.2.2-rc.2",
-    "@deepseek-ai/dsh-system-prompt": "^0.1.7-rc.1 || ^0.2.0-rc.1 || ^0.2.2-rc.2",
+    "@deepseek-ai/dsh-scope": "^0.2.2-rc.2 || ^0.3.0-rc.1",
+    "@deepseek-ai/dsh-system-prompt": "^0.1.7-rc.1 || ^0.2.0-rc.1 || ^0.2.2-rc.2 || ^0.3.0-rc.1",
     "@deepseek-ai/schemastery": "^3.18.4"
   },
   "peerDependenciesMeta": {
