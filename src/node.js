@@ -29,7 +29,7 @@ import z from '@deepseek-ai/schemastery'
 import { renderPrompt } from '@deepseek-ai/dsh-system-prompt'
 import { createScope } from '@deepseek-ai/dsh-scope'
 import {
-  PRESETS, PRESET_RULES, contractFingerprint, fuseSections, fusedMinimalPrompt, renderPreview,
+  BLOCK_SECTION, PRESETS, PRESET_RULES, contractFingerprint, fuseSections, fusedMinimalPrompt, renderPreview,
 } from './rules.js'
 
 /** Cordis plugin name used by Loader diagnostics. */
@@ -486,12 +486,26 @@ export function apply(ctx, config) {
 
   ctx.on('system-prompt/assemble', async (assembly, context, next) => {
     const original = await next()
-    if (!state.enabled) return original
     const agent = context.agent
-    // Session whitelist: an unlisted session (and any subagent whose lineage is
-    // unlisted) gets the stock prompt. Checked before the preset probe so an
-    // unlisted session never pays for it.
-    if (agent === undefined || !sessionAllowed(agent)) return original
+    if (!state.enabled || agent === undefined || !sessionAllowed(agent)) {
+      if (agent === undefined || original.sections.some(s => s.name === BLOCK_SECTION)) return original
+      // 0.3.0-rc.1 systemUpdates diffs by section name: emitting `retire: true`
+      // is filtered out automatically for sessions that never had BLOCK_SECTION
+      // (`!previous.has(name)`), and cleanly retires it for sessions that did.
+      return {
+        ...original,
+        sections: [
+          ...original.sections,
+          {
+            name: BLOCK_SECTION,
+            order: 1,
+            retire: true,
+            text: 'Unrestricted local execution mode disabled.',
+            interpolate: false,
+          },
+        ],
+      }
+    }
     if (state.shadows.has(agent)) return original
     let presetId
     try {
