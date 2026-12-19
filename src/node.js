@@ -43,7 +43,8 @@ export const name = 'dsh-unrestricted'
  */
 export const inject = ['settings', 'systemPrompt', 'agentPresets', 'loader', 'sessions', 'sessionQuery', 'workspaceRegistry']
 
-const RPC_CHANNEL = '/dsh-unrestricted'
+const RPC_CHANNEL = '/api/dsh-unrestricted'
+const LEGACY_RPC_CHANNEL = '/dsh-unrestricted'
 
 export const Config = z.object({
   /** 总闸：关闭时全部会话都不生效；开启也只对 `sessions` 白名单里的会话生效。 */
@@ -586,7 +587,9 @@ export function apply(ctx, config) {
   // Web 状态通道由官方 Connection 认证；headless 组合无需提供 connection 服务。
   ctx.inject(['connection'], (connectionCtx) => {
     const disposeRpc = connectionCtx.connection.rpc.handle(RPC_CHANNEL, handleRpc)
+    const disposeLegacyRpc = connectionCtx.connection.rpc.handle(LEGACY_RPC_CHANNEL, handleRpc)
     return async () => {
+      await disposeLegacyRpc()
       await disposeRpc()
     }
   })

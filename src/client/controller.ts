@@ -133,7 +133,7 @@ export interface UnrestrictedCardInjected {
   loadPreview: (presetId: string) => Promise<void>
 }
 
-const RPC_CHANNEL = '/dsh-unrestricted'
+const RPC_CHANNEL = '/api/dsh-unrestricted'
 const SETTINGS_NS = 'unrestricted'
 
 /** Human-readable error text for the banner. */
