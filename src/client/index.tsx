@@ -1,4 +1,4 @@
-/** 在本体的插件详情页与「设置 → 内置插件」两处提供同一个开关面板。 */
+/** 在本体的插件详情页与设置左侧栏独立「破限模式」分节提供同一个开关面板。 */
 import type {} from '@deepseek-ai/dsh-client-locale/client'
 import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
 // Type-only: the renderer provides the ctx.slots service used for registration.
@@ -34,12 +34,12 @@ export function apply(ctx: Context): void {
     locale: NS,
     inject: () => controller.face(),
   }, UnrestrictedCard))
-  // 「设置 → 内置插件」页是壳，只渲染 settings.plugins.tab 里自注册的标签页。
+  // 在设置左侧栏注册独立的「破限模式」分节（从「内置插件」顶标签移出）。
   // 标签名复用插件自己的 meta.title（=「破限模式」），不新增文案。
-  ctx.slots.inject('settings.plugins.tab', () => ctx.slots.register({
-    name: 'settings.plugins.tab',
+  ctx.slots.inject('settings.section', () => ctx.slots.register({
+    name: 'settings.section',
     id: 'unrestricted',
-    order: 20,
+    order: 99,
     label: () => t('title'),
     locale: NS,
     inject: () => controller.face(),

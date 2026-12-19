@@ -1,6 +1,6 @@
 /**
  * The unrestricted settings surfaces: the bundle's detail page and the
- * 「破限模式」 tab in Settings → Built-in plugins. Both read the SAME controller
+ * standalone 「破限模式」 section in Settings. Both read the SAME controller
  * face, so a whitelist edit in one is visible in the other without extra sync.
  * The only component-local state is which preview is open and the search text.
  */
@@ -21,9 +21,9 @@ export type UnrestrictedCardProps =
   & PropsLocale<'settings.unrestricted'>
   & InjectFace<UnrestrictedCardInjected>
 
-/** Props for the Settings → Built-in plugins tab (the owner supplies nothing). */
+/** Props for the standalone Settings section (the owner supplies nothing). */
 export type UnrestrictedTabProps =
-  PropsRuntime<'settings.plugins.tab'>
+  PropsRuntime<'settings.section'>
   & PropsLocale<'settings.unrestricted'>
   & InjectFace<UnrestrictedCardInjected>
 
@@ -313,11 +313,9 @@ export function UnrestrictedCard(props: UnrestrictedCardProps) {
 }
 
 /**
- * Render the Settings → Built-in plugins tab. The column is narrower than the
- * detail page, so the four per-mode rows collapse into one summary line and the
- * full rows stay on the detail page.
+ * Render the standalone Settings section page for unrestricted mode.
  * @param props - locale copy, the card snapshot, and its actions.
- * @returns the tab page.
+ * @returns the section page.
  */
 export function UnrestrictedTab(props: UnrestrictedTabProps) {
   const { t } = props
